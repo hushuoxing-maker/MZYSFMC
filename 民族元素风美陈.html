@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传统吉祥风格 · 节庆美陈装置生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #8b5a2b;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', 'SimHei', '楷体', '隶书', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .generator-card {
+            max-width: 1600px;
+            width: 100%;
+            background: #fdf5e6;
+            border-radius: 60px;
+            box-shadow: 0 30px 60px rgba(100, 50, 20, 0.4);
+            overflow: hidden;
+            border: 3px solid #c9a87c;
+        }
+
+        .header {
+            background: #b22222;
+            padding: 32px 40px;
+            color: #ffffff;
+            border-bottom: 6px solid #ffd700;
+            border-radius: 60px 60px 0 0;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, #ff8c00, #ffd700, transparent);
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 #8b0000;
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #fff3d6;
+            font-weight: 300;
+            border-left: 4px solid #ffd700;
+            padding-left: 20px;
+            font-style: italic;
+        }
+
+        .main {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .input-section {
+            flex: 1.2;
+            min-width: 420px;
+            background: #fffcf0;
+            padding: 45px 40px;
+            border-right: 2px dashed #c9a87c;
+        }
+
+        .input-section h2 {
+            font-size: 30px;
+            font-weight: 600;
+            color: #b22222;
+            margin-bottom: 30px;
+            border-bottom: 4px dotted #ffd700;
+            padding-bottom: 15px;
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        }
+
+        .input-group {
+            margin-bottom: 28px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: #8b4513;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 18px 22px;
+            font-size: 17px;
+            background: #fffef9;
+            border: 2px solid #c9a87c;
+            border-radius: 40px;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #5a3e2b;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: #b22222;
+            outline: none;
+            box-shadow: 0 0 0 5px rgba(255, 215, 0, 0.2);
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            border-radius: 30px;
+        }
+
+        .generate-btn {
+            background: #b22222;
+            border: none;
+            width: 100%;
+            padding: 22px;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 4px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 25px;
+            border-bottom: 5px solid #ffd700;
+            text-shadow: 2px 2px 0 #8b0000;
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        }
+
+        .generate-btn:hover {
+            background: #8b1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(150, 50, 30, 0.3);
+        }
+
+        .output-section {
+            flex: 2;
+            background: #fdf5e6;
+            padding: 45px 40px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .output-header h2 {
+            font-size: 30px;
+            font-weight: 600;
+            color: #b22222;
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        }
+
+        .badge {
+            background: #ffd700;
+            color: #b22222;
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            border: 2px solid #c9a87c;
+        }
+
+        .prompts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .prompt-item {
+            background: #fffef5;
+            border: 2px solid #c9a87c;
+            border-radius: 40px;
+            padding: 28px 32px;
+            transition: 0.2s;
+            position: relative;
+            box-shadow: 0 6px 0 #c9a87c;
+        }
+
+        .prompt-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 0 #b88b4a;
+            border-color: #b22222;
+        }
+
+        .prompt-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: #b22222;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            background: #ffd700;
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 40px;
+            border: 2px solid #c9a87c;
+        }
+
+        .prompt-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #5a3e2b;
+            margin-bottom: 15px;
+            padding-right: 120px;
+        }
+
+        .copy-btn {
+            background: #ffd700;
+            color: #b22222;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #c9a87c;
+            position: absolute;
+            bottom: 28px;
+            right: 32px;
+        }
+
+        .copy-btn:hover {
+            background: #b22222;
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+            color: white;
+            border-color: #388e3c;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 16px;
+            color: #b88b4a;
+            text-align: right;
+            border-top: 2px dashed #c9a87c;
+            padding-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="generator-card">
+        <div class="header">
+            <h1>🏮 传统吉祥风格 · 节庆美陈装置生成器</h1>
+            <p>吉祥寓意 · 传统纹样 · 当代审美 · KT板/PVC板 · 20组正面3D效果图提示词</p>
+        </div>
+
+        <div class="main">
+            <div class="input-section">
+                <h2>🎎 输入节日与场地信息</h2>
+                
+                <div class="input-group">
+                    <label>🏮 节日名称</label>
+                    <input type="text" id="festival" value="春节" placeholder="例：春节 / 元宵 / 中秋 / 端午">
+                </div>
+
+                <div class="input-group">
+                    <label>🏢 公司名称 / 场地类型</label>
+                    <input type="text" id="venue" value="商场中庭" placeholder="例：商场中庭 / 企业前台 / 文化广场">
+                </div>
+
+                <div class="input-group">
+                    <label>🏷️ 吉祥主题 (如纳福、团圆、兴旺等)</label>
+                    <input type="text" id="theme" value="纳福迎祥 · 富贵满堂" placeholder="例：纳福迎祥 · 富贵满堂">
+                </div>
+
+                <div class="input-group">
+                    <label>🎨 传统吉祥元素 (祥云/如意/瑞兽/纹样等)</label>
+                    <textarea id="elements" rows="2">祥云 · 如意 · 铜钱纹 · 瑞兽 · 牡丹 · 灯笼 · 窗棂纹</textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>🌈 色彩倾向</label>
+                    <select id="colorSelect">
+                        <option value="中国红、鎏金、米白、黛蓝" selected>春节 · 红金/黛蓝/米白</option>
+                        <option value="中国红、金色、深红、明黄">元宵 · 红金/明黄</option>
+                        <option value="橙色、金色、棕色、米白">中秋 · 橙金/棕/米白</option>
+                        <option value="绿色、红色、金色、米白">端午 · 绿/红/金</option>
+                        <option value="定制色彩">自定义</option>
+                    </select>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">✨ 生成 20 组传统吉祥美陈提示词 ✨</button>
+            </div>
+
+            <div class="output-section" id="outputSection">
+                <div class="output-header">
+                    <h2>🎐 20组正面效果图提示词</h2>
+                    <span class="badge" id="countDisplay">0 / 20</span>
+                </div>
+                <div class="prompts-grid" id="promptsList">
+                    <div class="prompt-item" style="background: #faf1e0; text-align: center; padding: 50px;">
+                        <div class="prompt-number">🏮 点击生成按钮</div>
+                        <div class="prompt-text" style="color: #b88b4a;">将显示20组传统吉祥风格节庆美陈装置AI提示词</div>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    ⚡ 每组均为完整描述 · 写实3D效果图 · 真实比例可施工落地 · 正面完全展示
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const festivalInput = document.getElementById('festival');
+            const venueInput = document.getElementById('venue');
+            const themeInput = document.getElementById('theme');
+            const elementsInput = document.getElementById('elements');
+            const colorSelect = document.getElementById('colorSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const promptsListDiv = document.getElementById('promptsList');
+            const countDisplay = document.getElementById('countDisplay');
+
+            function setLoading() {
+                promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #faf1e0; text-align: center; padding: 50px;"><div class="prompt-number">🏮 ⏳</div><div class="prompt-text" style="color: #b88b4a;">正在生成20组传统吉祥风格美陈提示词，请稍候...</div></div>`;
+                countDisplay.innerText = '0 / 20';
+            }
+
+            function setupCopyButtons() {
+                document.querySelectorAll('.copy-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const promptText = this.getAttribute('data-prompt');
+                        navigator.clipboard.writeText(promptText).then(() => {
+                            const originalText = this.innerHTML;
+                            this.innerHTML = '✓ 已复制';
+                            this.classList.add('copied');
+                            
+                            setTimeout(() => {
+                                this.innerHTML = originalText;
+                                this.classList.remove('copied');
+                            }, 2000);
+                        }).catch(() => {
+                            alert('复制失败');
+                        });
+                    });
+                });
+            }
+
+            function generatePrompts(festival, venue, theme, elements, colors) {
+                const elementList = elements.split(/[·,，\s\n]+/).filter(w => w.trim().length > 0);
+                const mainElement = elementList.length > 0 ? elementList[0] : '祥云';
+                const secondaryElements = elementList.slice(1, 5).join('、') || '如意、铜钱纹、瑞兽、牡丹';
+                
+                const prompts = [];
+                
+                // 背景板结构库 - 传统吉祥风格 - 20种不同变化
+                const structureTypes = [
+                    '主背景板为三层高低错落弧形PVC板，造型取自{mainElement}与如意轮廓，板面UV打印{colors}渐变与缠枝纹样，主题文字“{theme}”以鎏金立体字呈现',
+                    '主结构由五块异形板前后叠加构成，造型提取{mainElement}、{secondaryElements}元素，每块板面UV打印传统吉祥图案',
+                    '主背景板设计为展开的画卷造型，左右两侧卷轴立体装饰，画面UV打印{mainElement}与{secondaryElements}吉祥纹样',
+                    '采用双层背景板结构，前板镂空{mainElement}轮廓，后板UV打印彩色{secondaryElements}图案，形成层次感',
+                    '主结构为六边形窗棂造型组合，每个窗格内UV打印不同{secondaryElements}图案，中央圆形区域放置主题文字“{theme}”',
+                    '主背景板由四块独立屏风造型板拼接而成，每块屏风UV打印{mainElement}与牡丹图案，屏风上方装饰宫灯造型',
+                    '采用对称布局，左右各两块对称如意纹板，板面UV打印{secondaryElements}纹样，中央突出主题文字“{theme}”',
+                    '主结构为三层阶梯式背景板，每层板面UV打印不同色调的{secondaryElements}缠枝纹，顶层突出主题文字',
+                    '背景板设计为圆形月洞门造型，门洞内UV打印{mainElement}与{secondaryElements}吉祥图案，门框上方悬挂牌匾',
+                    '主背景板由七个独立菱形板组成蜂窝状结构，每个菱形板UV打印不同{secondaryElements}纹样，中央突出主题',
+                    '主结构为三块高低错落的山形板，板面UV打印传统山水与{mainElement}，山间点缀{secondaryElements}纹样',
+                    '背景板设计为传统建筑屋檐造型，屋檐下悬挂宫灯，板面UV打印{mainElement}与{secondaryElements}图案',
+                    '采用中心对称布局，左右各三块对称祥云板，板面UV打印{secondaryElements}纹样，中央圆形主题区域',
+                    '主结构由四块流线型板组成波浪形态，板面UV打印水纹与{mainElement}，浪尖处点缀{secondaryElements}',
+                    '背景板设计为聚宝盆造型，盆身UV打印{mainElement}与{secondaryElements}，盆口突出主题文字',
+                    '采用三组独立吉祥造型板，每组表现一个{secondaryElements}场景，通过高低错落形成节奏',
+                    '主背景板为传统牌楼造型，立柱装饰{mainElement}纹样，横梁位置突出主题文字“{theme}”',
+                    '采用圆形放射状结构，中心为{mainElement}吉祥图案，四周辐射{secondaryElements}小板',
+                    '主结构由七个灯笼造型板组成，每个灯笼板面UV打印不同{secondaryElements}，中心悬挂主题',
+                    '背景板设计为吉祥花篮造型，花篮UV打印{mainElement}与{secondaryElements}，花篮上方突出主题'
+                ];
+
+                // 前景装置库
+                const foregrounds = [
+                    '低位布置{secondaryElements}造型泡沫雕塑，高度膝盖位置，散落布置，增强吉祥氛围',
+                    '底部散落小型{secondaryElements}泡沫雕塑，高度30-50cm，色彩与主装置统一',
+                    '前景设置{mainElement}造型小堆头，高度40cm左右，错落摆放于装置前方',
+                    '低位点缀{secondaryElements}元素小雕塑，分散布置，形成节奏感',
+                    '底部放置传统小鼓、{secondaryElements}雕塑，高度膝盖以下，增加趣味性',
+                    '前景设置三组{secondaryElements}吉祥小景，高度30-50cm，与背景板色彩呼应',
+                    '低位散落{mainElement}装饰块，与{secondaryElements}小雕塑结合，增强层次',
+                    '底部布置小型瑞兽雕塑，搭配{secondaryElements}元素，高度膝盖位置',
+                    '前景点缀小型{secondaryElements}装饰，分散布置，形成前景节奏',
+                    '低位设置{secondaryElements}泡沫雕塑组合，高度30-50cm，形成前景层次',
+                    '底部散落吉祥小元宝、{secondaryElements}雕塑，高度膝盖以下',
+                    '前景设置{mainElement}造型小景，周围环绕{secondaryElements}小雕塑',
+                    '低位布置{secondaryElements}吉祥造型灯，夜晚可点亮氛围',
+                    '底部放置传统灯笼小堆头、{secondaryElements}雕塑，色彩缤纷',
+                    '前景点缀{secondaryElements}吉祥气球造型，轻盈喜庆',
+                    '低位设置{mainElement}与{secondaryElements}互动小雕塑群',
+                    '底部散落传统如意小摆件，搭配{secondaryElements}',
+                    '前景设置吉祥小桥流水场景，点缀{secondaryElements}',
+                    '低位布置{secondaryElements}传统纹样小雕塑',
+                    '底部放置吉祥小鼓、铜钱造型，与{secondaryElements}结合'
+                ];
+
+                for (let i = 0; i < 20; i++) {
+                    const structure = structureTypes[i % structureTypes.length]
+                        .replace(/{mainElement}/g, mainElement)
+                        .replace(/{secondaryElements}/g, secondaryElements)
+                        .replace('{colors}', colors)
+                        .replace('{theme}', theme);
+                    
+                    const foreground = foregrounds[i % foregrounds.length]
+                        .replace(/{mainElement}/g, mainElement)
+                        .replace(/{secondaryElements}/g, secondaryElements);
+                    
+                    // 固定句式开头
+                    let prompt = `你需要设计的美陈是${venue}的${festival}主题传统吉祥风格节庆装置，服务于${venue}空间，美陈主题文字是“${theme}”，应用场景是商业空间${festival}节点，核心目标是烘托节日氛围、传递吉祥寓意。${structure}，板面UV彩色打印，所有板材画面完整，色彩以${colors}为主，${foreground}，KT板与PVC板材质，整体画面端庄大气、层次分明、结构清晰，传统吉祥风格喜庆而不俗，写实3D效果图，真实比例可施工落地，正面完整展示。`;
+                    
+                    prompts.push(prompt);
+                }
+                
+                return prompts;
+            }
+
+            function renderPrompts(prompts) {
+                if (!prompts || prompts.length === 0) {
+                    promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #faf1e0; text-align: center; padding: 50px;"><div class="prompt-number">🏮 ⚠️</div><div class="prompt-text" style="color: #b88b4a;">生成失败，请重试</div></div>`;
+                    countDisplay.innerText = '0 / 20';
+                    return;
+                }
+
+                let html = '';
+                prompts.forEach((prompt, idx) => {
+                    const escapedPrompt = prompt.replace(/"/g, '&quot;');
+                    html += `
+                        <div class="prompt-item">
+                            <div class="prompt-number">🏮 第 ${idx+1} 组 · 正面完全展示</div>
+                            <div class="prompt-text">${prompt}</div>
+                            <button class="copy-btn" data-prompt="${escapedPrompt}">📋 复制</button>
+                        </div>
+                    `;
+                });
+                
+                promptsListDiv.innerHTML = html;
+                countDisplay.innerText = `${prompts.length} / 20`;
+                setupCopyButtons();
+            }
+
+            function handleGenerate() {
+                const festival = festivalInput.value.trim() || '春节';
+                const venue = venueInput.value.trim() || '商场中庭';
+                const theme = themeInput.value.trim() || '纳福迎祥 · 富贵满堂';
+                const elements = elementsInput.value.trim() || '祥云 · 如意 · 铜钱纹 · 瑞兽 · 牡丹 · 灯笼 · 窗棂纹';
+                const colors = colorSelect.value;
+                
+                setLoading();
+                
+                setTimeout(() => {
+                    try {
+                        const prompts = generatePrompts(festival, venue, theme, elements, colors);
+                        renderPrompts(prompts);
+                    } catch (e) {
+                        promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #faf1e0; text-align: center; padding: 50px;"><div class="prompt-number">🏮 ❌</div><div class="prompt-text" style="color: #b88b4a;">生成出错</div></div>`;
+                        countDisplay.innerText = '0 / 20';
+                        console.error(e);
+                    }
+                }, 200);
+            }
+
+            generateBtn.addEventListener('click', handleGenerate);
+            
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    handleGenerate();
+                }, 250);
+            });
+        })();
+    </script>
+</body>
+</html>
